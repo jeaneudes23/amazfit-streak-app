@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Streak icon renderer</title></head>
+<body><pre id="out"></pre>
+<script>
+// Renders the emoji icons to PNG (base64) with the system color-emoji font.
+// Used by tools/make-icons.mjs through headless Chrome (--dump-dom).
+const EMOJI = { fist: '👊', seedling: '🌱', fire: '🔥', muscle: '💪', rocket: '🚀', gem: '💎', crown: '👑', trophy: '🏆', sad: '😢' }
+function render(ch, size, bg) {
+  const c = document.createElement('canvas')
+  c.width = c.height = size
+  const x = c.getContext('2d')
+  if (bg) { x.fillStyle = bg; x.beginPath(); x.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2); x.fill() }
+  const fs = Math.round(size * (bg ? 0.6 : 0.82))
+  x.font = `${fs}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`
+  x.textAlign = 'center'
+  x.textBaseline = 'middle'
+  const m = x.measureText(ch)
+  x.fillText(ch, size / 2, size / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2)
+  return c.toDataURL('image/png').split(',')[1]
+}
+const out = {}
+for (const [k, ch] of Object.entries(EMOJI)) {
+  out[`emoji/${k}.png`] = render(ch, 96)     // main screen + widget
+  out[`emoji/${k}_s.png`] = render(ch, 44)   // shortcut card
+}
+out['emoji/trophy_xs.png'] = render('🏆', 22) // countdown line
+out['icon.png'] = render('🔥', 248, '#1A1A1D') // app icon
+
+// Widget preview shown in the watch's widget picker (day 12, 🔥).
+function preview(size) {
+  const c = document.createElement('canvas')
+  c.width = c.height = size
+  const x = c.getContext('2d')
+  const s = size / 466
+  x.fillStyle = '#000'; x.beginPath(); x.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2); x.fill()
+  const r = (233 - 5 - 7) * s
+  x.lineWidth = 14 * s; x.lineCap = 'round'
+  x.strokeStyle = '#1C1C1F'; x.beginPath(); x.arc(size / 2, size / 2, r, 0, Math.PI * 2); x.stroke()
+  x.strokeStyle = '#FF8A3D'; x.beginPath(); x.arc(size / 2, size / 2, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * 5 / 7); x.stroke()
+  x.textAlign = 'center'; x.textBaseline = 'middle'
+  x.font = `${Math.round(76 * s)}px "Segoe UI Emoji",sans-serif`; x.fillText('🔥', size / 2, 150 * s)
+  x.fillStyle = '#fff'; x.font = `800 ${Math.round(124 * s)}px "Segoe UI",sans-serif`; x.fillText('12', size / 2, 255 * s)
+  x.fillStyle = '#8B8B93'; x.font = `${Math.round(24 * s)}px "Segoe UI",sans-serif`; x.fillText('day streak', size / 2, 330 * s)
+  return c.toDataURL('image/png').split(',')[1]
+}
+// Fully transparent image for an invisible full-card BUTTON (tap target).
+out['tap.png'] = (() => { const c = document.createElement('canvas'); c.width = c.height = 8; return c.toDataURL('image/png').split(',')[1] })()
+out['preview_en-US.png'] = preview(314) // zeus looks up the preview per language
+document.getElementById('out').textContent = 'ICONS:' + JSON.stringify(out) + ':END'
+</script>
+</body></html>

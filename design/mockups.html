@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Streak · Design Mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0b0c; --panel: #141416; --line: #26262a;
+    --text: #ececef; --muted: #8b8b93;
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.55 var(--font);
+    padding: 0 16px 96px;
+    --maskc: var(--bg);
+  }
+  body.ghost { --maskc: rgba(11, 11, 12, .70); }
+  main { max-width: 1600px; margin: 0 auto; }
+  header.top {
+    position: sticky; top: 0; z-index: 100; background: rgba(11,11,12,.92);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+    padding: 14px 0; margin-bottom: 8px;
+    display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between;
+  }
+  h1 { font-size: 22px; margin: 0; }
+  h1 small { color: var(--muted); font-weight: 400; font-size: 15px; margin-left: 8px; }
+  h2 { font-size: 20px; margin: 44px 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 18px; max-width: 900px; }
+  label.toggle { display: flex; gap: 8px; align-items: center; cursor: pointer; color: var(--muted); user-select: none; }
+  label.toggle input { width: 18px; height: 18px; accent-color: #FF8A3D; }
+
+  .grid { display: flex; flex-wrap: wrap; gap: 24px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 18px; width: 504px; max-width: 100%; }
+  .card h3 { margin: 0; font-size: 16px; }
+  .card ul { color: var(--muted); font-size: 13.5px; margin: 12px 0 0; padding-left: 18px; }
+  .card li { margin: 2px 0; }
+
+  /* ---------- watch screen ---------- */
+  .screen {
+    position: relative; width: 466px; height: 466px; margin: 14px auto 0;
+    background: #000; overflow: hidden; border-radius: 2px;
+    font-family: var(--font); font-variant-numeric: tabular-nums; color: #fff;
+  }
+  body.ghost .screen { outline: 1px dashed #3a3a40; }
+  .screen .mask { position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 300px var(--maskc); pointer-events: none; z-index: 50; }
+  .screen .bezel { position: absolute; inset: 0; border-radius: 50%; border: 1px solid #2c2c31; pointer-events: none; z-index: 51; }
+  .el { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; }
+  .abs { position: absolute; }
+  .btn { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; border-radius: 999px; white-space: nowrap; }
+
+  /* ---------- design system ---------- */
+  .ladder { display: flex; flex-wrap: wrap; gap: 12px; }
+  .lv { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; width: 200px; }
+  .lv .e { font-size: 34px; line-height: 1; }
+  .lv .r { color: var(--muted); font-size: 13px; margin-top: 8px; }
+  .lv .m { font-weight: 600; margin-top: 2px; }
+  .lv .sw { display: inline-block; width: 12px; height: 12px; border-radius: 4px; vertical-align: -1px; margin-right: 6px; }
+  table { border-collapse: collapse; font-size: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  th, td { text-align: left; padding: 8px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; }
+  tr:last-child td { border-bottom: 0; }
+  .tables { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .tablewrap { max-width: 100%; overflow-x: auto; }
+  code { background: #1e1e22; padding: 1px 6px; border-radius: 6px; font-size: 13px; }
+
+  @media (max-width: 560px) {
+    .card { padding: 12px; }
+    .screen { zoom: .66; }
+    .lv { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <h1>🔥 Streak <small>Design mockups · Amazfit Active 2 (466×466)</small></h1>
+    <label class="toggle"><input type="checkbox" id="ghost"> Show what gets cut off (area outside the circle)</label>
+  </header>
+
+  <p class="sub">Every screen is drawn at real device pixels (466×466). The circle is the visible display. Example data: today is <b>Sun Nov 29, 2026</b> and the current streak started Nov 17 (12 days). These mockups use <b>Inter</b>. The font for the app itself is still to be decided. On the watch, emojis will be small PNG icons.</p>
+
+  <h2>Screens</h2>
+  <div class="grid" id="screens"></div>
+
+  <h2>Levels</h2>
+  <p class="sub">The emoji, color and badge message change as the streak grows. The ring fills over each week, and every 7th day shows the 🏆 “x weeks” screen.</p>
+  <div class="ladder" id="ladder"></div>
+
+  <h2>Type &amp; color</h2>
+  <div class="tables">
+    <div class="tablewrap"><table>
+      <tr><th>Text role</th><th>Size (device px)</th><th>Weight</th><th>Color</th></tr>
+      <tr><td>Count</td><td>128 (1–3 digits), 100 (4 digits)</td><td>800</td><td>#FFFFFF</td></tr>
+      <tr><td>Emoji icon</td><td>~96px</td><td>–</td><td>–</td></tr>
+      <tr><td>Badge message</td><td>17</td><td>650</td><td>level color on 13% tint</td></tr>
+      <tr><td>“days since …”</td><td>21</td><td>400</td><td>#8B8B93</td></tr>
+      <tr><td>“x weeks” (week day)</td><td>30</td><td>700</td><td>#FFFFFF</td></tr>
+      <tr><td>Button label</td><td>21</td><td>650–700</td><td>#FF6B6B (idle) / #0D1420 on sad blue (confirm)</td></tr>
+      <tr><td>Smallest anywhere</td><td>16 (countdown line)</td><td>500</td><td>#8B8B93</td></tr>
+    </table></div>
+    <div class="tablewrap"><table>
+      <tr><th>Token</th><th>Value</th><th>Use</th></tr>
+      <tr><td>bg</td><td>#000000</td><td>background (black saves battery)</td></tr>
+      <tr><td>surface</td><td>#1A1A1D</td><td>buttons, cards</td></tr>
+      <tr><td>track</td><td>#1C1C1F</td><td>empty ring</td></tr>
+      <tr><td>muted</td><td>#8B8B93</td><td>secondary text</td></tr>
+      <tr><td>gold</td><td>#FFC94D</td><td>🏆 week days</td></tr>
+      <tr><td>sad</td><td>#8FA6C7</td><td>end-streak confirmation</td></tr>
+      <tr><td>level colors</td><td>see Levels</td><td>ring, badge, glow</td></tr>
+    </table></div>
+  </div>
+</main>
+
+<script>
+const SAD = "#8FA6C7";
+const GOLD = "#FFC94D";
+const LEVELS = [
+  { min: 0,   e: "👊", c: "#5EE38B", msg: "Just started" },
+  { min: 1,   e: "🌱", c: "#5EE38B", msg: "Just started" },
+  { min: 7,   e: "🔥", c: "#FF8A3D", msg: "Keep going" },
+  { min: 21,  e: "💪", c: "#FF5C9A", msg: "Going strong" },
+  { min: 50,  e: "🚀", c: "#4DA3FF", msg: "Unstoppable" },
+  { min: 100, e: "💎", c: "#4FE3D8", msg: "Legendary" },
+  { min: 365, e: "👑", c: "#B98CFF", msg: "Royalty" },
+];
+function level(n) { let i = 0; LEVELS.forEach((l, k) => { if (n >= l.min) i = k; }); return LEVELS[i]; }
+// Weekly ring: fills over 7 days, full on every 7th day.
+function week(n) {
+  const isWeek = n > 0 && n % 7 === 0;
+  return { isWeek, weeks: Math.floor(n / 7), p: isWeek ? 1 : (n % 7) / 7, left: 7 - (n % 7), next: Math.floor(n / 7) + 1 };
+}
+const weeksLabel = w => (w === 1 ? "week" : "weeks");
+const countdown = w => `${w.left} ${w.left === 1 ? "day" : "days"} to week ${w.next} 🏆`;
+
+const T = (top, size, content, style = "") =>
+  `<div class="el" style="top:${top}px;font-size:${size}px;line-height:${Math.round(size * 1.2)}px;${style}">${content}</div>`;
+function ring(p, color, w = 10, track = "#1C1C1F") {
+  const r = 233 - w / 2 - 5, C = 2 * Math.PI * r;
+  const arc = p > 0 ? `<circle cx="233" cy="233" r="${r}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${(C * p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 233 233)"/>` : "";
+  return `<svg class="abs" style="inset:0" width="466" height="466" viewBox="0 0 466 466"><circle cx="233" cy="233" r="${r}" fill="none" stroke="${track}" stroke-width="${w}"/>${arc}</svg>`;
+}
+const glow = (c, top = 50, h = 170) =>
+  `<div class="abs" style="left:113px;top:${top}px;width:240px;height:${h}px;background:radial-gradient(closest-side, ${c}40, transparent)"></div>`;
+const badge = (text, c, size = 17) =>
+  `<span style="padding:6px 16px;border-radius:99px;background:${c}22;color:${c};font-weight:650">${text}</span>`;
+const screen = inner => `<div class="screen">${inner}<div class="mask"></div><div class="bezel"></div></div>`;
+
+/* ---------- main screen ---------- */
+function mainScreen({ count, since, mode = "normal" }) {
+  const L = level(count), w = week(count);
+  const confirm = mode === "confirm", fresh = count === 0;
+  const c = confirm ? SAD : L.c;
+  const msg = confirm ? `End ${count} days?` : L.msg;
+  const sub = fresh ? "days · fresh start today" : `days since ${since}`;
+  let button;
+  if (confirm) {
+    button = `<div class="btn" style="top:358px;width:210px;height:52px;background:${SAD};color:#0d1420;font-size:21px;font-weight:700">Tap again to end</div>`;
+  } else if (fresh) {
+    button = `<div class="btn" style="top:360px;width:210px;height:50px;border:1.5px dashed #333;color:#77777f;font-size:18px">Nothing to end yet</div>`;
+  } else {
+    button = `<div class="btn" style="top:360px;width:200px;height:50px;background:#1A1A1D;border:1.5px solid #34343a;color:#FF6B6B;font-size:21px;font-weight:650">End streak</div>`;
+  }
+  if (w.isWeek && !confirm) {
+    return screen(
+      ring(1, GOLD) + glow(GOLD, 50, 200) +
+      T(64, 17, badge("Congratulations", GOLD)) +
+      T(94, 88, "🏆") +
+      `<div class="el" style="top:184px;font-size:124px;line-height:124px;font-weight:800;letter-spacing:-.03em;color:${GOLD}">${w.weeks}</div>` +
+      T(306, 28, weeksLabel(w.weeks), "font-weight:700") +
+      button.replace("top:360px", "top:366px")
+    );
+  }
+  const size = count >= 1000 ? 100 : 128;
+  return screen(
+    ring(confirm ? 0.62 : w.p, c) + glow(c) +
+    T(64, 17, badge(msg, c)) +
+    T(92, 84, confirm ? "😢" : L.e) +
+    `<div class="el" style="top:178px;font-size:${size}px;line-height:128px;font-weight:800;letter-spacing:-.03em;color:${confirm ? SAD : "#fff"};${confirm ? "opacity:.7" : ""}">${count}</div>` +
+    T(302, 21, sub, "color:#8B8B93") +
+    (confirm ? "" : T(332, 16, countdown(w), "color:#6b6b73")) +
+    button.replace(/top:3(58|60)px/, m => (confirm ? "top:358px" : "top:366px"))
+  );
+}
+
+/* ---------- widget (secondary-widget, full screen) ---------- */
+function widgetScreen(n) {
+  const L = level(n), w = week(n);
+  if (w.isWeek) {
+    return screen(
+      ring(1, GOLD, 14) + glow(GOLD, 60, 200) +
+      T(70, 17, badge("Congratulations", GOLD)) +
+      T(104, 88, "🏆") +
+      `<div class="el" style="top:200px;font-size:124px;line-height:124px;font-weight:800;letter-spacing:-.03em;color:${GOLD}">${w.weeks}</div>` +
+      T(318, 30, weeksLabel(w.weeks), "font-weight:700")
+    );
+  }
+  return screen(
+    ring(w.p, L.c, 14) + glow(L.c, 70, 170) +
+    T(70, 17, badge(L.msg, L.c)) +
+    T(104, 76, L.e) +
+    `<div class="el" style="top:190px;font-size:124px;line-height:124px;font-weight:800;letter-spacing:-.03em">${n}</div>` +
+    T(310, 22, "day streak", "color:#8B8B93") +
+    T(346, 16, countdown(w), "color:#6b6b73")
+  );
+}
+
+/* ---------- shortcut card (app-widget) ---------- */
+function shortcutScreen(n) {
+  const w = week(n);
+  const L = w.isWeek ? { e: "🏆", c: GOLD } : level(n);
+  const val = w.isWeek
+    ? `${w.weeks} <span style="font-size:22px;font-weight:600;color:#DCDCE0">${weeksLabel(w.weeks)}</span>`
+    : `${n} <span style="font-size:22px;font-weight:600;color:#DCDCE0">days</span>`;
+  const ph = (top, icon, title, v) =>
+    `<div class="abs" style="left:33px;top:${top}px;width:400px;height:112px;border-radius:28px;background:#121214;opacity:.55;display:flex;align-items:center;padding:0 26px;gap:18px">
+      <div style="width:60px;height:60px;border-radius:50%;background:#222;display:flex;align-items:center;justify-content:center;font-size:28px">${icon}</div>
+      <div><div style="color:#77777f;font-size:16px">${title}</div><div style="font-size:30px;font-weight:700">${v}</div></div></div>`;
+  const ours = `<div class="abs" style="left:33px;top:177px;width:400px;height:112px;border-radius:28px;background:#1A1A1D;border:1.5px solid ${L.c}55;display:flex;align-items:center;padding:0 22px;gap:16px">
+      <div style="width:72px;height:72px;border-radius:50%;background:${L.c}22;display:flex;align-items:center;justify-content:center;font-size:40px">${L.e}</div>
+      <div style="flex:1"><div style="color:#8B8B93;font-size:16px">Streak</div><div style="font-size:40px;line-height:44px;font-weight:800;color:${w.isWeek ? GOLD : "#fff"}">${val}</div></div></div>`;
+  return screen(ph(40, "♥", "Heart rate", "72 bpm") + ours + ph(314, "👟", "Steps", "6,240"));
+}
+
+/* ---------- render ---------- */
+const card = (title, html, notes) =>
+  `<div class="card"><h3>${title}</h3>${html}<ul>${notes.map(n => `<li>${n}</li>`).join("")}</ul></div>`;
+
+document.getElementById("screens").innerHTML = [
+  card("Main · day 12", mainScreen({ count: 12, since: "Nov 17" }), [
+    "The badge shows the level message. The ring and the line under the date show progress to the next 🏆 week."]),
+  card("Main · confirm end", mainScreen({ count: 12, since: "Nov 17", mode: "confirm" }), [
+    "First tap: everything fades to a sad blue, 😢 appears, the badge asks “End 12 days?”, and the watch gives one soft buzz.",
+    "A second tap within 3 s ends the streak. Otherwise it goes back to normal, and the ring drains like a countdown meanwhile."]),
+  card("Main · week day (day 14)", mainScreen({ count: 14, since: "Nov 15" }), [
+    "Every 7th day: a gold “Congratulations” badge, 🏆, a full gold ring, and “2 weeks”.",
+    "The next day goes back to the normal screen, with the ring starting over."]),
+  card("Widget · full screen", widgetScreen(12), [
+    "Registered as <code>secondary-widget</code>. Tap anywhere to open the app. No End button. The badge sits at the top, like the main screen.",
+    "The bottom line counts down to the next 🏆."]),
+  card("Widget · week day (day 14)", widgetScreen(14), [
+    "Matches the main screen: “Congratulations” badge, 🏆, full gold ring, “2 weeks”."]),
+  card("Shortcut card", shortcutScreen(12), [
+    "Registered as <code>app-widget</code>. Tap to open the app. On week days it shows 🏆 and “x weeks” in gold.",
+    "The heart-rate and steps cards are only there to show context."]),
+  card("Fresh start · day 0", mainScreen({ count: 0, since: "" }), [
+    "👊 fist bump, an empty ring, and the same “Just started” badge as days 1–6. “End streak” is disabled on day 0."]),
+  card("Long streak · day 120", mainScreen({ count: 120, since: "Aug 1" }), [
+    "💎 Legendary. Day 120 = 17 weeks + 1 day, so the ring shows 1 of 7."]),
+].join("");
+
+document.getElementById("ladder").innerHTML = LEVELS.map((l, i) => {
+  const max = LEVELS[i + 1] ? LEVELS[i + 1].min - 1 : null;
+  return `<div class="lv"><div class="e">${l.e}</div>
+    <div class="r"><span class="sw" style="background:${l.c}"></span>${max === l.min ? "Day " + l.min : "Days " + l.min + (max !== null ? "–" + max : "+")}</div>
+    <div class="m">${l.msg}</div></div>`;
+}).join("") + `<div class="lv"><div class="e">🏆</div><div class="r"><span class="sw" style="background:${GOLD}"></span>Every 7th day</div><div class="m">x weeks</div></div>`;
+
+const ghost = document.getElementById("ghost");
+try { ghost.checked = localStorage.getItem("streak-ghost") === "1"; } catch (e) {}
+const applyGhost = () => { document.body.classList.toggle("ghost", ghost.checked); try { localStorage.setItem("streak-ghost", ghost.checked ? "1" : "0"); } catch (e) {} };
+ghost.addEventListener("change", applyGhost); applyGhost();
+</script>
+</body>
+</html>

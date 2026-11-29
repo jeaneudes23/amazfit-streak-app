@@ -1,0 +1,13 @@
+{
+  "name": "streak",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Streak - a single daily streak for Amazfit Active 2 (Zepp OS)",
+  "main": "app.js",
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "devDependencies": {
+    "@zeppos/device-types": "^3.0.0"
+  }
+}
