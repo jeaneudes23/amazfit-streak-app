@@ -1,5 +1,7 @@
 import { widget } from '@zos/ui'
 import { px } from '@zos/utils'
+import { push } from '@zos/router'
+import { onGesture, offGesture, GESTURE_UP } from '@zos/interaction'
 import { Vibrator, VIBRATOR_SCENE_SHORT_LIGHT, VIBRATOR_SCENE_SHORT_MIDDLE } from '@zos/sensor'
 import { viewModel, endStreak, canEnd } from '../shared/streak'
 import { today, loadState, saveState } from '../shared/store'
@@ -29,13 +31,21 @@ Page({
     this.state.canvas = new Canvas()
     this.state.vibrator = new Vibrator()
     this.refresh()
+    this.listenForSwipeUp()
     // Pick up midnight while the app is open: the count is derived from the date.
     this.state.dayTimer = setInterval(() => {
       if (today() !== this.state.day) this.refresh()
     }, 30000)
   },
 
+  // Back from the calendar: listen for swipe-up again and pick up a new day if needed.
+  onResume() {
+    this.listenForSwipeUp()
+    if (today() !== this.state.day) this.refresh()
+  },
+
   onDestroy() {
+    try { offGesture() } catch (e) {}
     this.stopIcon()
     this.cancelConfirm()
     if (this.state.dayTimer) clearInterval(this.state.dayTimer)
@@ -124,6 +134,23 @@ Page({
     }
 
     this.button(vm)
+    // Hint: swipe up for the calendar (hidden during the sad confirmation).
+    if (vm.kind !== 'confirm') c.add(widget.IMG, { x: CX - px(12), y: D(428), src: 'fx/chevron_up.png' })
+  },
+
+  /** Swipe up opens the calendar; every other gesture keeps its normal behavior. */
+  listenForSwipeUp() {
+    onGesture({
+      callback: (e) => {
+        const g = getApp()._options.globalData
+        if (e === GESTURE_UP && !g.calendarOpen && this.state.mode !== 'confirm') {
+          g.calendarOpen = true
+          push({ url: 'page/calendar' })
+          return true
+        }
+        return false
+      },
+    })
   },
 
   button(vm) {

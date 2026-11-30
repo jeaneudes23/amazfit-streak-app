@@ -9,12 +9,14 @@ Design: [`../design/mockups.html`](../design/mockups.html)
 | Path | What it is |
 |---|---|
 | `app.json` | configVersion v3, API 3.0, one round target (`st: "r"`, `dw: 480`), designWidth 480 |
-| `page/index.js` | Main screen: ring, badge, emoji, count, countdown, End button, sad confirm state |
+| `page/index.js` | Main screen: ring, badge, emoji, count, countdown, End button, sad confirm state. Swipe up opens the calendar |
+| `page/calendar.js` | Calendar: one month at a time, ‹ › to change month, swipe right to go back |
 | `secondary-widget/index.js` | Full-screen widget (read-only, tap opens the app) |
 | `app-widget/index.js` | Shortcut card (tap opens the app) |
 | `shared/streak.js` | **Pure streak logic** with no Zepp imports (dates, end rules, levels, weeks) |
 | `shared/store.js` | Today's date (`@zos/sensor` Time) and `localStorage` from `@zos/storage` |
 | `shared/draw.js` | Drawing helpers. Layout numbers are in mockup px, converted with `px()` |
+| `shared/calendar.js` | **Pure calendar model**: day kinds (current, past, break, future), week marks, now/best/breaks |
 | `shared/motion.js` | **Pure icon animations**: 9 short motions (move, rotate, fade, plus sparkles, tear, confetti) |
 | `shared/icon-anim.js` | Plays a motion on the main-screen icon at 30 fps when it appears or is tapped |
 | `assets/default.r/` | App icon, widget preview, emoji PNGs (plan B for emoji, always used), `fx/` sparkle and tear |
@@ -26,7 +28,7 @@ Design: [`../design/mockups.html`](../design/mockups.html)
 - The count is the number of whole local days since the start day. It's calculated from dates, so it's correct even if nothing ran at midnight.
 - Ending on day E records the streak (previous, longest, history), marks E as the break day, and makes E day 0 of the new streak. It shows 1 at the next midnight.
 - You can't end a streak on day 0, so ending twice on the same day does nothing.
-- Data lives under one `localStorage` key (`streak_state`) shared by the app, the widget and the card. Each finished streak's dates are saved, so a calendar can be added later.
+- Data lives under one `localStorage` key (`streak_state`) shared by the app, the widget and the card. Each finished streak's dates are saved, which is what the calendar shows.
 
 ## Develop
 

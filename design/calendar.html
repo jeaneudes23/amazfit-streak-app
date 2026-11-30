@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Streak · Calendar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0b0b0c; --panel: #141416; --line: #26262a; --text: #ececef; --muted: #8b8b93;
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 var(--font); padding: 0 16px 96px; --maskc: var(--bg); }
+  body.ghost { --maskc: rgba(11,11,12,.7); }
+  main { max-width: 1600px; margin: 0 auto; }
+  header.top { position: sticky; top: 0; z-index: 100; background: rgba(11,11,12,.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line); padding: 14px 0; margin-bottom: 8px;
+    display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+  h1 { font-size: 22px; margin: 0; }
+  h1 small { color: var(--muted); font-weight: 400; font-size: 15px; margin-left: 8px; }
+  h2 { font-size: 20px; margin: 44px 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 18px; max-width: 900px; }
+  label.toggle { display: flex; gap: 8px; align-items: center; cursor: pointer; color: var(--muted); user-select: none; }
+  label.toggle input { width: 18px; height: 18px; accent-color: #FF8A3D; }
+  .grid { display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 18px; width: 504px; max-width: 100%; }
+  .card h3 { margin: 0; font-size: 16px; }
+  .card ul { color: var(--muted); font-size: 13.5px; margin: 12px 0 0; padding-left: 18px; }
+  .card li { margin: 2px 0; }
+  .arrow { display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--muted); font-size: 13px; gap: 6px; min-width: 90px; text-align: center; }
+  .arrow b { font-size: 34px; color: #FF8A3D; line-height: 1; }
+  .opt { display: flex; flex-wrap: wrap; gap: 16px; }
+  .opt .o { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; flex: 1 1 260px; }
+  .opt .o b { display: block; margin-bottom: 4px; }
+  .opt .o span { color: var(--muted); font-size: 14px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 2px 8px; border-radius: 99px; background: #FF8A3D22; color: #FF8A3D; margin-left: 6px; vertical-align: 2px; }
+
+  .screen { position: relative; width: 466px; height: 466px; margin: 14px auto 0; background: #000; overflow: hidden; border-radius: 2px;
+    font-family: var(--font); font-variant-numeric: tabular-nums; color: #fff; }
+  body.ghost .screen { outline: 1px dashed #3a3a40; }
+  .screen .mask { position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 300px var(--maskc); pointer-events: none; z-index: 50; }
+  .screen .bezel { position: absolute; inset: 0; border-radius: 50%; border: 1px solid #2c2c31; pointer-events: none; z-index: 51; }
+  .el { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; }
+  .abs { position: absolute; }
+  .btn { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; border-radius: 999px; white-space: nowrap; }
+  .emo { font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; }
+  @media (max-width: 560px) { .card { padding: 12px; } .screen { zoom: .66; } .arrow { min-width: 100%; flex-direction: row; } .arrow b { transform: rotate(90deg); } }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <h1>📅 Streak <small>calendar · how it would work</small></h1>
+    <label class="toggle"><input type="checkbox" id="ghost"> Show what gets cut off</label>
+  </header>
+
+  <p class="sub">The calendar is drawn from data the app already saves: the start day of the current streak, plus the start and end day of every streak you've ended. Nothing new needs to be tracked, so it would show your full history from the day you installed it (Nov 30, 2026).</p>
+
+  <h2>1 · Getting there and back</h2>
+  <p class="sub">My recommendation: <b>swipe up</b> on the main screen, with a small arrow at the bottom as a hint. Swipe right (the watch's normal back gesture) returns to the main screen. Tapping the icon still plays its animation, and End streak works as before.</p>
+  <div class="grid" id="flow"></div>
+
+  <h2>2 · Other ways to open it</h2>
+  <div class="opt">
+    <div class="o"><b>A · Swipe up <span class="tag">RECOMMENDED</span></b><span>Feels natural on a round screen, keeps the main screen clean, and the arrow hint shows it's there. Nothing to tap by mistake.</span></div>
+    <div class="o"><b>B · Tap the count</b><span>One tap on the big number. Very quick, but easy to trigger by accident and nothing on screen says it's tappable.</span></div>
+    <div class="o"><b>C · A small 📅 button</b><span>The most obvious, but it adds clutter next to End streak, where space is already tight on the round screen.</span></div>
+  </div>
+
+  <h2>3 · What the calendar shows</h2>
+  <p class="sub">Tap ‹ or › next to the month to go back and forward (left/right swipes are taken by the watch's back gesture). The ‹ is dimmed on your first month and › on the current one. Each 7th day of a streak gets a small gold dot, matching the 🏆 screens.</p>
+  <div class="grid" id="states"></div>
+</main>
+
+<script>
+/* ---------- shared bits (same look as mockups.html) ---------- */
+const GOLD = "#FFC94D", BROKE = "#FF4D4F";
+const LEVELS = [
+  { min: 0, e: "👊", c: "#5EE38B", msg: "Just started" }, { min: 1, e: "🌱", c: "#5EE38B", msg: "Just started" },
+  { min: 7, e: "🔥", c: "#FF8A3D", msg: "Keep going" }, { min: 21, e: "💪", c: "#FF5C9A", msg: "Going strong" },
+  { min: 50, e: "🚀", c: "#4DA3FF", msg: "Unstoppable" }, { min: 100, e: "💎", c: "#4FE3D8", msg: "Legendary" },
+  { min: 365, e: "👑", c: "#B98CFF", msg: "Royalty" },
+];
+const level = n => LEVELS.reduce((a, l) => (n >= l.min ? l : a), LEVELS[0]);
+const T = (top, size, content, style = "") =>
+  `<div class="el" style="top:${top}px;font-size:${size}px;line-height:${Math.round(size * 1.2)}px;${style}">${content}</div>`;
+function ring(p, color, w = 10) {
+  const r = 233 - w / 2 - 5, C = 2 * Math.PI * r;
+  const arc = p > 0 ? `<circle cx="233" cy="233" r="${r}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${(C * p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 233 233)"/>` : "";
+  return `<svg class="abs" style="inset:0" width="466" height="466"><circle cx="233" cy="233" r="${r}" fill="none" stroke="#1C1C1F" stroke-width="${w}"/>${arc}</svg>`;
+}
+const glow = c => `<div class="abs" style="left:113px;top:50px;width:240px;height:170px;background:radial-gradient(closest-side, ${c}40, transparent)"></div>`;
+const badge = (t, c) => `<span style="padding:6px 16px;border-radius:99px;background:${c}22;color:${c};font-weight:650">${t}</span>`;
+const screen = inner => `<div class="screen">${inner}<div class="mask"></div><div class="bezel"></div></div>`;
+const chevron = (top, hi) => `<svg class="abs" style="left:221px;top:${top}px" width="24" height="12" viewBox="0 0 24 12"><path d="M3 10 L12 2 L21 10" fill="none" stroke="${hi ? "#FF8A3D" : "#4a4a50"}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+/* ---------- dates (same rules as shared/streak.js) ---------- */
+const DAY = 86400000;
+const dn = (y, m, d) => Math.floor(Date.UTC(y, m - 1, d) / DAY);
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/* ---------- main screen with the swipe-up hint ---------- */
+function mainScreen(count, hint) {
+  const L = level(count), into = count % 7, left = 7 - into;
+  return screen(
+    ring(into / 7, L.c) + glow(L.c) +
+    T(64, 17, badge(L.msg, L.c)) +
+    T(92, 84, `<span class="emo">${L.e}</span>`) +
+    `<div class="el" style="top:178px;font-size:128px;line-height:128px;font-weight:800;letter-spacing:-.03em">${count}</div>` +
+    T(302, 21, "days", "color:#8B8B93") +
+    T(332, 16, `${left} ${left === 1 ? "day" : "days"} to week ${Math.floor(count / 7) + 1} <span class="emo">🏆</span>`, "color:#6b6b73") +
+    `<div class="btn" style="top:366px;width:200px;height:50px;background:#1A1A1D;border:1.5px solid #34343a;color:#FF6B6B;font-size:21px;font-weight:650">End streak</div>` +
+    chevron(428, hint) +
+    (hint ? `<div class="abs" style="left:217px;top:446px;width:32px;height:14px;border-radius:7px;background:#FF8A3D33"></div>` : "")
+  );
+}
+
+/* ---------- calendar screen ----------
+ * data: { today, startDay, history: [{start, end}], firstDay } ; shows month (y, m)
+ */
+function calendarScreen(data, y, m) {
+  const { today, startDay, history, firstDay } = data;
+  const count = today - startDay;
+  const cur = level(count);
+  const first = dn(y, m, 1);
+  const daysIn = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const lead = new Date(first * DAY).getUTCDay(); // Sunday-first
+  const breaks = new Set(history.map(h => h.end));
+  const pastDay = d => history.some(h => d >= h.start && d < h.end); // ended streaks (break day itself is red)
+  const weekMark = d => {
+    const s = d >= startDay ? startDay : (history.find(h => d >= h.start && d < h.end) || {}).start;
+    return s !== undefined && d > s && (d - s) % 7 === 0 && d <= today;
+  };
+  let cells = "";
+  for (let i = 0; i < lead; i++) cells += `<div></div>`;
+  for (let d = 1; d <= daysIn; d++) {
+    const n = first + d - 1;
+    let bg = "transparent", fg = "#3a3a3f", w = 500, ringCss = "";
+    if (n < firstDay) { fg = "#2a2a2e"; }                    // before install: no data
+    else if (n > today) { fg = "#3a3a3f"; }                  // future
+    else if (breaks.has(n)) { bg = BROKE; fg = "#fff"; w = 700; }
+    else if (n >= startDay) { bg = cur.c; fg = "#1a0d00"; w = 700; }
+    else if (pastDay(n)) { bg = "#2A2A30"; fg = "#b4b4bc"; }
+    if (n === today) ringCss = "box-shadow:0 0 0 2px #000, 0 0 0 4px #fff;";
+    const dot = weekMark(n) ? `<span style="position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:${GOLD};box-shadow:0 0 0 1.5px #000"></span>` : "";
+    cells += `<div style="display:flex;align-items:center;justify-content:center;height:40px"><div style="position:relative;width:33px;height:33px;border-radius:50%;background:${bg};color:${fg};font-size:15px;font-weight:${w};display:flex;align-items:center;justify-content:center;${ringCss}">${d}${dot}</div></div>`;
+  }
+  const rows = Math.ceil((lead + daysIn) / 7);
+  const gridTop = rows === 6 ? 104 : 110;
+  const isFirst = y * 12 + m <= Math.floor(new Date(firstDay * DAY).getUTCFullYear() * 12 + new Date(firstDay * DAY).getUTCMonth() + 1);
+  const isLast = y * 12 + m >= new Date(today * DAY).getUTCFullYear() * 12 + new Date(today * DAY).getUTCMonth() + 1;
+  const arrow = (ch, off) => `<span style="display:inline-block;width:30px;color:${off ? "#2e2e33" : "#c9c9d0"};font-weight:700">${ch}</span>`;
+  const head = ["S", "M", "T", "W", "T", "F", "S"].map(x => `<div style="text-align:center">${x}</div>`).join("");
+  const breaksCount = history.length;
+  const best = Math.max(count, ...history.map(h => h.end - h.start));
+  const summary = `<span class="emo">${cur.e}</span> <b>${count}</b> now &nbsp;·&nbsp; <span class="emo">⭐</span> <b>${best}</b> best &nbsp;·&nbsp; <span class="emo">💔</span> <b>${breaksCount}</b>`;
+  const dotL = (c, hollow, small) => `<span style="display:inline-block;width:${small ? 7 : 10}px;height:${small ? 7 : 10}px;border-radius:50%;background:${hollow ? "transparent" : c};${hollow ? "box-shadow:0 0 0 2px #fff inset;" : ""}margin-right:5px;vertical-align:${small ? 1 : 0}px"></span>`;
+  return screen(
+    T(46, 21, `${arrow("‹", isFirst)}<b>${MONTHS[m - 1]} ${y}</b>${arrow("›", isLast)}`) +
+    `<div class="abs" style="left:82px;top:${gridTop - 24}px;width:302px;display:grid;grid-template-columns:repeat(7,1fr);color:#6b6b73;font-size:13px;font-weight:600">${head}</div>` +
+    `<div class="abs" style="left:82px;top:${gridTop}px;width:302px;display:grid;grid-template-columns:repeat(7,1fr)">${cells}</div>` +
+    T(rows === 6 ? 352 : 330, 17, summary, "color:#DCDCE0") +
+    T(rows === 6 ? 380 : 362, 13, `${dotL(cur.c)}Current &nbsp; ${dotL("#3a3a42")}Past &nbsp; ${dotL(BROKE)}Broke`, "color:#8B8B93") +
+    T(rows === 6 ? 400 : 382, 13, `${dotL(GOLD, false, true)}Week &nbsp; ${dotL(0, true)}Today`, "color:#8B8B93")
+  );
+}
+
+/* ---------- render ---------- */
+const card = (title, html, notes, tag = "") =>
+  `<div class="card"><h3>${title}${tag ? `<span class="tag">${tag}</span>` : ""}</h3>${html}<ul>${notes.map(n => `<li>${n}</li>`).join("")}</ul></div>`;
+const arrowBox = (sym, text) => `<div class="arrow"><b>${sym}</b>${text}</div>`;
+
+const INSTALL = dn(2026, 11, 30);
+const nowData = { today: INSTALL, startDay: INSTALL, history: [], firstDay: INSTALL };
+const weeksData = { today: dn(2026, 12, 14), startDay: INSTALL, history: [], firstDay: INSTALL };
+const breakData = { today: dn(2027, 1, 20), startDay: dn(2027, 1, 8), history: [{ start: INSTALL, end: dn(2027, 1, 8) }], firstDay: INSTALL };
+
+document.getElementById("flow").innerHTML = [
+  card("Main screen", mainScreen(14 - 2, true), [
+    "A small arrow at the bottom hints that there's more above.",
+    "Swipe up anywhere to open the calendar."]),
+  arrowBox("↑", "swipe up<br>(back: swipe right)"),
+  card("Calendar", calendarScreen(weeksData, 2026, 12), [
+    "Opens on the current month.",
+    "Swipe right, the watch's normal back gesture, to return."]),
+].join("");
+
+document.getElementById("states").innerHTML = [
+  card("Today · your real data", calendarScreen(nowData, 2026, 11), [
+    "Nov 30 is day 0, so it has a white “today” ring in 👊 green.",
+    "Days before you installed the app are nearly invisible: there's no data for them.",
+    "Both arrows are dimmed: this is your only month so far."], "NOW"),
+  card("In two weeks · Dec 14", calendarScreen(weeksData, 2026, 12), [
+    "Every day of the current streak is filled in its level color (🔥 orange from day 7).",
+    "Gold dots on Dec 7 and Dec 14: your 🏆 week days.",
+    "Days still to come are dim."]),
+  card("After a break · Jan 20", calendarScreen(breakData, 2027, 1), [
+    "Jan 8 is red: you ended a 39-day streak that day, and it was day 0 of the new one.",
+    "Days of the ended streak turn grey. The new streak (12 days) is in color.",
+    "The line under the grid sums it up: now, best, and how many breaks."]),
+].join("");
+
+const ghost = document.getElementById("ghost");
+ghost.addEventListener("change", () => document.body.classList.toggle("ghost", ghost.checked));
+</script>
+</body>
+</html>

@@ -37,6 +37,14 @@ out['fx/tear.png'] = (() => {                   // 😢 tear drop, 12x16
   return b64(c)
 })()
 
+// Up-arrow hint under the End button (main screen -> calendar), 24x12.
+out['fx/chevron_up.png'] = (() => {
+  const c = canvas(24, 12), x = c.getContext('2d')
+  x.strokeStyle = '#5a5a61'; x.lineWidth = 2.5; x.lineCap = 'round'; x.lineJoin = 'round'
+  x.beginPath(); x.moveTo(3, 10); x.lineTo(12, 2); x.lineTo(21, 10); x.stroke()
+  return b64(c)
+})()
+
 // Widget preview shown in the watch's widget picker (day 12, 🔥).
 function preview(size) {
   const c = canvas(size)

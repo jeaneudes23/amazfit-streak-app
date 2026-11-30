@@ -24,7 +24,7 @@
     "default": {
       "module": {
         "page": {
-          "pages": ["page/index"]
+          "pages": ["page/index", "page/calendar"]
         },
         "secondary-widget": {
           "widgets": [
