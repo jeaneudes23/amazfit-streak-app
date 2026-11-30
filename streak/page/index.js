@@ -4,6 +4,7 @@ import { Vibrator, VIBRATOR_SCENE_SHORT_LIGHT, VIBRATOR_SCENE_SHORT_MIDDLE } fro
 import { viewModel, endStreak, canEnd } from '../shared/streak'
 import { today, loadState, saveState } from '../shared/store'
 import { Canvas, D, COLOR, tint, setArcProgress } from '../shared/draw'
+import { createAnimatedIcon } from '../shared/icon-anim'
 
 const SIZE = px(480) // full round screen (466 on the Active 2)
 const CX = Math.round(SIZE / 2)
@@ -20,6 +21,8 @@ Page({
     dayTimer: null,
     ring: null,
     vibrator: null,
+    lastIcon: null, // the icon's motion plays when the icon changes (open, level-up, confirm, end)
+    icon: null,
   },
 
   build() {
@@ -33,6 +36,7 @@ Page({
   },
 
   onDestroy() {
+    this.stopIcon()
     this.cancelConfirm()
     if (this.state.dayTimer) clearInterval(this.state.dayTimer)
     try { this.state.vibrator && this.state.vibrator.stop() } catch (e) {}
@@ -80,8 +84,25 @@ Page({
     if (this.state.drainTimer) { clearInterval(this.state.drainTimer); this.state.drainTimer = null }
   },
 
+  /**
+   * Emoji icon with a short code-driven motion (shared/motion.js). It plays once when
+   * the icon first appears or changes (open, level-up, confirm, end) and again when
+   * tapped. Nothing runs between plays.
+   */
+  animatedIcon(name, top) {
+    const shouldPlay = name !== this.state.lastIcon
+    this.state.lastIcon = name
+    this.state.icon = createAnimatedIcon(this.state.canvas, name, CX, top)
+    if (shouldPlay) this.state.icon.play()
+  },
+
+  stopIcon() {
+    if (this.state.icon) { this.state.icon.stop(); this.state.icon = null }
+  },
+
   render() {
     const c = this.state.canvas
+    this.stopIcon()
     c.clear()
     const vm = viewModel(this.state.streak, this.state.day, this.state.mode)
 
@@ -90,11 +111,11 @@ Page({
 
     if (vm.kind === 'week') {
       // Every 7th day: Congratulations · 🏆 · N weeks
-      c.icon('trophy', D(96), CX)
+      this.animatedIcon('trophy', D(96))
       c.text(String(vm.weeks), D(184), D(124), D(124), vm.color)
       c.text(vm.weeksLabel, D(306), D(36), D(28), COLOR.white)
     } else {
-      c.icon(vm.icon, D(94), CX)
+      this.animatedIcon(vm.icon, D(94))
       const countSize = vm.count >= 1000 ? D(100) : D(128)
       // In the sad confirmation the count fades (70% of the sad blue).
       c.text(String(vm.count), D(178), D(128), countSize, vm.kind === 'confirm' ? tint(vm.color, 0.7) : COLOR.white)

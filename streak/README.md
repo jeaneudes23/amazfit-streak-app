@@ -15,9 +15,11 @@ Design: [`../design/mockups.html`](../design/mockups.html)
 | `shared/streak.js` | **Pure streak logic** with no Zepp imports (dates, end rules, levels, weeks) |
 | `shared/store.js` | Today's date (`@zos/sensor` Time) and `localStorage` from `@zos/storage` |
 | `shared/draw.js` | Drawing helpers. Layout numbers are in mockup px, converted with `px()` |
-| `assets/default.r/` | App icon, widget preview, emoji PNGs (plan B for emoji, always used) |
+| `shared/motion.js` | **Pure icon animations**: 9 short motions (move, rotate, fade, plus sparkles, tear, confetti) |
+| `shared/icon-anim.js` | Plays a motion on the main-screen icon at 30 fps when it appears or is tapped |
+| `assets/default.r/` | App icon, widget preview, emoji PNGs (plan B for emoji, always used), `fx/` sparkle and tear |
 | `tools/make-icons.mjs` | Re-renders the PNGs with headless Chrome/Edge |
-| `test/streak.test.mjs` | Unit tests for the streak logic |
+| `test/*.test.mjs` | Unit tests for the streak logic and the animations |
 
 ## Rules
 

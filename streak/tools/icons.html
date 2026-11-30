@@ -5,9 +5,11 @@
 // Renders the emoji icons to PNG (base64) with the system color-emoji font.
 // Used by tools/make-icons.mjs through headless Chrome (--dump-dom).
 const EMOJI = { fist: '👊', seedling: '🌱', fire: '🔥', muscle: '💪', rocket: '🚀', gem: '💎', crown: '👑', trophy: '🏆', sad: '😢' }
+const b64 = c => c.toDataURL('image/png').split(',')[1]
+function canvas(w, h = w) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c }
+
 function render(ch, size, bg) {
-  const c = document.createElement('canvas')
-  c.width = c.height = size
+  const c = canvas(size)
   const x = c.getContext('2d')
   if (bg) { x.fillStyle = bg; x.beginPath(); x.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2); x.fill() }
   const fs = Math.round(size * (bg ? 0.6 : 0.82))
@@ -16,7 +18,7 @@ function render(ch, size, bg) {
   x.textBaseline = 'middle'
   const m = x.measureText(ch)
   x.fillText(ch, size / 2, size / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2)
-  return c.toDataURL('image/png').split(',')[1]
+  return b64(c)
 }
 const out = {}
 for (const [k, ch] of Object.entries(EMOJI)) {
@@ -26,10 +28,18 @@ for (const [k, ch] of Object.entries(EMOJI)) {
 out['emoji/trophy_xs.png'] = render('🏆', 22) // countdown line
 out['icon.png'] = render('🔥', 248, '#1A1A1D') // app icon
 
+// Small extras for the code-driven icon animations.
+out['fx/sparkle.png'] = render('✨', 24)       // 💎 twinkles
+out['fx/tear.png'] = (() => {                   // 😢 tear drop, 12x16
+  const c = canvas(12, 16), x = c.getContext('2d')
+  x.fillStyle = '#7cc4ff'
+  x.beginPath(); x.moveTo(6, 0); x.bezierCurveTo(12, 7, 12, 15, 6, 15.5); x.bezierCurveTo(0, 15, 0, 7, 6, 0); x.fill()
+  return b64(c)
+})()
+
 // Widget preview shown in the watch's widget picker (day 12, 🔥).
 function preview(size) {
-  const c = document.createElement('canvas')
-  c.width = c.height = size
+  const c = canvas(size)
   const x = c.getContext('2d')
   const s = size / 466
   x.fillStyle = '#000'; x.beginPath(); x.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2); x.fill()
@@ -40,12 +50,13 @@ function preview(size) {
   x.textAlign = 'center'; x.textBaseline = 'middle'
   x.font = `${Math.round(76 * s)}px "Segoe UI Emoji",sans-serif`; x.fillText('🔥', size / 2, 150 * s)
   x.fillStyle = '#fff'; x.font = `800 ${Math.round(124 * s)}px "Segoe UI",sans-serif`; x.fillText('12', size / 2, 255 * s)
-  x.fillStyle = '#8B8B93'; x.font = `${Math.round(24 * s)}px "Segoe UI",sans-serif`; x.fillText('day streak', size / 2, 330 * s)
-  return c.toDataURL('image/png').split(',')[1]
+  x.fillStyle = '#8B8B93'; x.font = `${Math.round(24 * s)}px "Segoe UI",sans-serif`; x.fillText('days', size / 2, 330 * s)
+  return b64(c)
 }
 // Fully transparent image for an invisible full-card BUTTON (tap target).
-out['tap.png'] = (() => { const c = document.createElement('canvas'); c.width = c.height = 8; return c.toDataURL('image/png').split(',')[1] })()
+out['tap.png'] = b64(canvas(8))
 out['preview_en-US.png'] = preview(314) // zeus looks up the preview per language
+
 document.getElementById('out').textContent = 'ICONS:' + JSON.stringify(out) + ':END'
 </script>
 </body></html>

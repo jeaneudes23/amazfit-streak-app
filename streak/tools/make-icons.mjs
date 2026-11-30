@@ -29,4 +29,4 @@ for (const [name, b64] of Object.entries(icons)) {
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, Buffer.from(b64, 'base64'))
 }
-console.log(`Wrote ${Object.keys(icons).length} icons to ${outDir}`)
+console.log(`Wrote ${Object.keys(icons).length} images to ${outDir}`)
